@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>AutoWorld - Everything About Vehicles</title>
+   <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        input {
+  width: 100%;
+  padding: 12px 14px;
+  color: #cbd5e1;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color:lightslategray;
+  
+}
+.search-bar:hover{
+transition: 0.5ss;
+transform: translateY(-2px);
+box-shadow:0px 0px 20px #64748b;
+background-color: #1a1a2e;
+animation: drop;
+
+}
+@keyframes drop {
+    to{
+        opacity: 1;
+        transform: translateY(4px);
+    }
+}
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: white;
+            transition: 1s;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.8)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.25rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        button{
+            padding-top: 10px ;
+            padding-bottom: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            background-color: #2563eb;
+            border-radius: 5px;
+            color: #cbd5e1;
+            border: none;
+
+      }
+button:hover{
+    transform: translateY(-4px);
+    transition: 0.7s;
+    background-color: #cbd5e1;
+    color: #1e293b;
+}
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+.welcome-text {
+    color: #e2e8f0;
+    background-color: #1a1a2e;
+  font-family: sans-serif;
+  font-size: 3rem;
+  display: flex;
+  overflow: hidden;
+}
+
+.welcome-text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+  /* Uses the --i custom property to stagger the start time of each letter */
+  animation: letterIn 0.5s ease forwards;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+/* CSS */
+
+/* The search bar starts hidden and collapsed */
+.search-bar {
+  transform: translateY(-10px);
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
+  background: #f1f3f4;
+  border-radius: 6px;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* When active, it "drops" down into view */
+.search-bar.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+@keyframes letterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h2 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="search-bar"><input type="search"placeholder=search></div>
+    <header>
+        <h1>AutoWorld</h1>
+        <nav>
+            <a href="index.html"><button>sign up</button></a>
+            <a href="#categories">Categories</a>
+            <a href="#featured">Featured</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+<!-- HTML -->
+<h1 class="welcome-text">
+  <span style="--i:1">W</span>
+  <span style="--i:2">e</span>
+  <span style="--i:3">l</span>
+  <span style="--i:4">c</span>
+  <span style="--i:5">o</span>
+  <span style="--i:6">m</span>
+  <span style="--i:7">e</span>
+</h1>
+    <section class="hero">
+        <h2>Explore the World of Transportation</h2>
+        <p>From electric hypercars to heavy transport, discover engineering, performance, and modern mobility innovation.</p>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title" id="categories">Vehicle Categories</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80" alt="Sports Car">
+                <div class="card-content">
+                    <h3>Passenger Automobiles</h3>
+                    <p>Sedans, SUVs, and sports cars designed for daily commuting, personal comfort, and road performance.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&q=80" alt="Motorcycle">
+                <div class="card-content">
+                    <h3>Two-Wheelers & Motorcycles</h3>
+                    <p>Agile, light-frame transport ranging from city scooters to high-displacement touring motorcycles.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" alt="Electric Car Charging">
+                <div class="card-content">
+                    <h3>Electric Vehicles (EVs)</h3>
+                    <p>Battery-powered zero-emission vehicles driving the future of sustainable transportation infrastructure.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" alt="Commercial Semi Truck">
+                <div class="card-content">
+                    <h3>Commercial & Freight</h3>
+                    <p>Heavy-duty trucks, vans, and haulers critical to modern logistics and supply chain networks.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AutoWorld. Educational resource on motor vehicles and mobility systems.</p>
+    </footer>
+
+</body>
+</html>
+</body>
+</html>
